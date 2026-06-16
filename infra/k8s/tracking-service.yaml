@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tracking-service
+  namespace: logistics
+  labels:
+    app: tracking-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: tracking-service
+  template:
+    metadata:
+      labels:
+        app: tracking-service
+    spec:
+      containers:
+      - name: tracking-service
+        image: tu-registro/tracking-service:latest
+        ports:
+        - containerPort: 9090 # gRPC
+        - containerPort: 8081 # Actuator/REST
+        resources:
+          requests:
+            cpu: 200m
+            memory: 512Mi
+          limits:
+            cpu: 500m
+            memory: 1Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tracking-service-svc
+  namespace: logistics
+spec:
+  type: ClusterIP
+  selector:
+    app: tracking-service
+  ports:
+  - name: grpc
+    port: 9090
+    targetPort: 9090
+  - name: http
+    port: 8081
+    targetPort: 8081
+---
+# Horizontal Pod Autoscaler para absorber el estrés de la telemetría
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: tracking-service-hpa
+  namespace: logistics
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: tracking-service
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70
