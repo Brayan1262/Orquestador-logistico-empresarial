@@ -6,6 +6,12 @@ spring:
     name: api-gateway
   cloud:
     gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
       default-filters:
         - TokenRelay= # Pasa automáticamente el token OAuth2 a los microservicios downstream
       routes:
@@ -21,9 +27,7 @@ spring:
           predicates:
             - Path=/api/v1/fleet/**
 
-        # Ruta REST para tracking (ej. obtener última ubicación). 
-        # La ingesta gRPC usualmente va por un balanceador L4 directo al TrackingService, 
-        # pero si usamos gRPC-Web se podría enrutar por aquí con filtros específicos.
+        # Ruta REST para tracking
         - id: tracking-rest-route
           uri: http://localhost:8081 # Puerto HTTP del tracking-service (Actuator/REST)
           predicates:
@@ -35,13 +39,6 @@ spring:
         jwt:
           # URL del Realm de Keycloak (puerto 8082 según nuestro docker-compose)
           issuer-uri: http://localhost:8082/realms/logistics-realm
-
-# Configuraciones para habilitar CORS para el Frontend (Flutter Web)
-  webflux:
-    cors:
-      allowed-origins: "*"
-      allowed-methods: "*"
-      allowed-headers: "*"
 
 logging:
   level:

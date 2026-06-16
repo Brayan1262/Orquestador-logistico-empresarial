@@ -1,0 +1,143 @@
+/* Logistics Glassmorphism Theme for Keycloak */
+body {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    font-family: 'Inter', sans-serif;
+    color: #e2e8f0;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.login-pf-page {
+    background: rgba(0, 0, 0, 0.5) !important;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    max-width: 450px;
+    width: 100%;
+    margin: auto;
+}
+
+/* Fix inner white card from PatternFly */
+.card-pf, .login-pf-body, #kc-content, .pf-c-login__main, .pf-c-login__main-body {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #e2e8f0 !important;
+}
+
+#kc-header-wrapper {
+    font-size: 28px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #38bdf8;
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+#kc-page-title, .pf-c-title, .pf-c-form__label-text, .pf-c-form__label, label {
+    color: #e2e8f0 !important;
+    font-weight: 600 !important;
+}
+
+.pf-c-form__control, input[type="text"], input[type="password"] {
+    background: rgba(0, 0, 0, 0.3) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: white !important;
+    border-radius: 8px !important;
+    padding: 12px 15px !important;
+    transition: all 0.3s ease !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin-top: 5px !important;
+}
+
+/* Fix password input group specifically */
+.pf-c-input-group {
+    background: rgba(0, 0, 0, 0.3) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 8px !important;
+    display: flex !important;
+    margin-top: 5px !important;
+}
+
+.pf-c-input-group .pf-c-form__control, .pf-c-input-group input[type="password"] {
+    background: transparent !important;
+    border: none !important;
+    margin-top: 0 !important;
+    box-shadow: none !important;
+}
+
+.pf-c-input-group .pf-c-button {
+    background: transparent !important;
+    border: none !important;
+    color: #94a3b8 !important;
+    padding: 0 15px !important;
+    cursor: pointer !important;
+}
+
+.pf-c-input-group .pf-c-button:hover {
+    color: #38bdf8 !important;
+}
+
+.pf-c-form__control:focus, input[type="text"]:focus, input[type="password"]:focus {
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.3) !important;
+    outline: none !important;
+}
+
+.pf-c-button.pf-m-primary, input[type="submit"] {
+    background: linear-gradient(90deg, #0ea5e9, #2563eb) !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 12px 24px !important;
+    font-weight: 600 !important;
+    font-size: 16px !important;
+    letter-spacing: 1px !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+    margin-top: 20px !important;
+    color: white !important;
+    width: 100% !important;
+    cursor: pointer !important;
+}
+
+.pf-c-button.pf-m-primary:hover, input[type="submit"]:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 10px 20px -10px rgba(37, 99, 235, 0.8) !important;
+}
+
+.login-pf-settings {
+    margin-top: 15px;
+}
+
+.login-pf-settings a {
+    color: #94a3b8 !important;
+    transition: color 0.3s ease !important;
+    text-decoration: none !important;
+}
+
+.login-pf-settings a:hover {
+    color: #38bdf8 !important;
+}
+
+#kc-info-wrapper {
+    color: #cbd5e1;
+    font-size: 14px;
+    text-align: center;
+    margin-top: 20px;
+}

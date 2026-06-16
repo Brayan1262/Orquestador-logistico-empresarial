@@ -1,0 +1,41 @@
+{
+  "realm": "logistics-realm",
+  "enabled": true,
+  "displayName": "Logistics Platform",
+  "loginTheme": "logistics",
+  "accountTheme": "logistics",
+  "adminTheme": "logistics",
+  "roles": {
+    "realm": [
+      { "name": "user", "description": "Standard User" },
+      { "name": "admin", "description": "Administrator" },
+      { "name": "driver", "description": "Fleet Driver" }
+    ]
+  },
+  "users": [
+    {
+      "username": "brayan",
+      "enabled": true,
+      "email": "brayan@logistics.com",
+      "firstName": "Brayan",
+      "lastName": "Admin",
+      "credentials": [ { "type": "password", "value": "123456", "temporary": false } ],
+      "realmRoles": [ "admin", "user" ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "api-gateway-client",
+      "enabled": true,
+      "publicClient": false,
+      "bearerOnly": true
+    },
+    {
+      "clientId": "flutter-frontend",
+      "enabled": true,
+      "publicClient": true,
+      "redirectUris": [ "*" ],
+      "webOrigins": [ "*" ]
+    }
+  ]
+}

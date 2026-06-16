@@ -17,6 +17,8 @@ public class SecurityConfig {
             .authorizeExchange(exchanges -> exchanges
                 // Actuator endpoints for health check can be public
                 .pathMatchers("/actuator/health").permitAll()
+                // Permitir acceso público al stream SSE para el Frontend WOW
+                .pathMatchers("/api/v1/tracking/stream").permitAll()
                 // Require authentication for any other route
                 .anyExchange().authenticated()
             )
