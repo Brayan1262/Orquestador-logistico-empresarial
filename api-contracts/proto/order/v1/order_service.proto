@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package order.v1;
+
+option java_multiple_files = true;
+option java_package = "com.logistics.order.v1";
+
+service OrderService {
+  rpc CreateOrder (CreateOrderRequest) returns (OrderResponse);
+  rpc GetOrder (GetOrderRequest) returns (OrderResponse);
+  rpc UpdateOrderStatus (UpdateOrderStatusRequest) returns (OrderResponse);
+}
+
+enum OrderStatus {
+  UNKNOWN = 0;
+  CREATED = 1;
+  ASSIGNED = 2;
+  IN_TRANSIT = 3;
+  DELIVERED = 4;
+  CANCELLED = 5;
+}
+
+message CreateOrderRequest {
+  string customer_id = 1;
+  string tenant_id = 2; // Para lógica multitenancy
+  string pickup_address = 3;
+  string dropoff_address = 4;
+  double weight = 5;
+}
+
+message OrderResponse {
+  string order_id = 1;
+  OrderStatus status = 2;
+  string vehicle_id = 3; // Puede estar vacío si no ha sido asignado
+  string created_at = 4;
+}
+
+message GetOrderRequest {
+  string order_id = 1;
+}
+
+message UpdateOrderStatusRequest {
+  string order_id = 1;
+  OrderStatus new_status = 2;
+  string vehicle_id = 3;
+}

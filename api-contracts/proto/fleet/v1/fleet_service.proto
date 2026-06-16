@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package fleet.v1;
+
+option java_multiple_files = true;
+option java_package = "com.logistics.fleet.v1";
+
+service FleetService {
+  rpc RegisterVehicle (RegisterVehicleRequest) returns (VehicleResponse);
+  rpc AssignDriver (AssignDriverRequest) returns (VehicleResponse);
+}
+
+enum VehicleStatus {
+  AVAILABLE = 0;
+  MAINTENANCE = 1;
+  ON_ROUTE = 2;
+}
+
+message RegisterVehicleRequest {
+  string tenant_id = 1;
+  string license_plate = 2;
+  string capacity = 3;
+}
+
+message AssignDriverRequest {
+  string vehicle_id = 1;
+  string driver_id = 2;
+}
+
+message VehicleResponse {
+  string vehicle_id = 1;
+  string license_plate = 2;
+  VehicleStatus status = 3;
+  string current_driver_id = 4;
+}

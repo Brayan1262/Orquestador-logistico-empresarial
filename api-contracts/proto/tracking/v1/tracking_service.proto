@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package tracking.v1;
+
+option java_multiple_files = true;
+option java_package = "com.logistics.tracking.v1";
+
+import "google/protobuf/timestamp.proto";
+
+service TrackingService {
+  // Client Streaming para ingesta masiva y eficiente de ubicaciones
+  rpc IngestLocation (stream LocationRequest) returns (IngestResponse);
+  
+  // Obtener la última ubicación conocida (caché en Redis)
+  rpc GetLatestLocation (GetLocationRequest) returns (LocationResponse);
+}
+
+message LocationRequest {
+  string vehicle_id = 1;
+  string driver_id = 2;
+  double latitude = 3;
+  double longitude = 4;
+  double speed = 5;
+  double heading = 6;
+  google.protobuf.Timestamp timestamp = 7;
+}
+
+message IngestResponse {
+  int32 locations_processed = 1;
+  bool success = 2;
+}
+
+message GetLocationRequest {
+  string vehicle_id = 1;
+}
+
+message LocationResponse {
+  LocationRequest location = 1;
+}

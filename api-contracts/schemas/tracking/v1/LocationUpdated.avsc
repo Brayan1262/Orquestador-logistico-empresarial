@@ -1,0 +1,14 @@
+{
+  "namespace": "com.logistics.events.tracking",
+  "type": "record",
+  "name": "LocationUpdatedEvent",
+  "fields": [
+    {"name": "vehicleId", "type": "string"},
+    {"name": "driverId", "type": "string"},
+    {"name": "latitude", "type": "double"},
+    {"name": "longitude", "type": "double"},
+    {"name": "speed", "type": "double"},
+    {"name": "heading", "type": "double"},
+    {"name": "timestamp", "type": "long", "logicalType": "timestamp-millis"}
+  ]
+}

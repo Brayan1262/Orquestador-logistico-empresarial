@@ -1,0 +1,13 @@
+{
+  "namespace": "com.logistics.events.order",
+  "type": "record",
+  "name": "OrderStatusChangedEvent",
+  "fields": [
+    {"name": "orderId", "type": "string"},
+    {"name": "tenantId", "type": "string"},
+    {"name": "oldStatus", "type": "string"},
+    {"name": "newStatus", "type": "string"},
+    {"name": "vehicleId", "type": ["null", "string"], "default": null},
+    {"name": "timestamp", "type": "long", "logicalType": "timestamp-millis"}
+  ]
+}

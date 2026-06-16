@@ -1,0 +1,49 @@
+server:
+  port: 8000 # El puerto expuesto públicamente
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      default-filters:
+        - TokenRelay= # Pasa automáticamente el token OAuth2 a los microservicios downstream
+      routes:
+        # Ruta para el servicio de órdenes
+        - id: order-service-route
+          uri: http://localhost:8083 # Puerto que tendrá el order-service (por implementar)
+          predicates:
+            - Path=/api/v1/orders/**
+        
+        # Ruta para el servicio de flota
+        - id: fleet-service-route
+          uri: http://localhost:8084 # Puerto que tendrá el fleet-service (por implementar)
+          predicates:
+            - Path=/api/v1/fleet/**
+
+        # Ruta REST para tracking (ej. obtener última ubicación). 
+        # La ingesta gRPC usualmente va por un balanceador L4 directo al TrackingService, 
+        # pero si usamos gRPC-Web se podría enrutar por aquí con filtros específicos.
+        - id: tracking-rest-route
+          uri: http://localhost:8081 # Puerto HTTP del tracking-service (Actuator/REST)
+          predicates:
+            - Path=/api/v1/tracking/**
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # URL del Realm de Keycloak (puerto 8082 según nuestro docker-compose)
+          issuer-uri: http://localhost:8082/realms/logistics-realm
+
+# Configuraciones para habilitar CORS para el Frontend (Flutter Web)
+  webflux:
+    cors:
+      allowed-origins: "*"
+      allowed-methods: "*"
+      allowed-headers: "*"
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.security: DEBUG
