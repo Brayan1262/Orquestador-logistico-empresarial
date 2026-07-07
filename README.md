@@ -1,12 +1,8 @@
 # 🚚 Orquestador Logístico Empresarial
 
-![Architecture](https://img.shields.io/badge/Architecture-Event--Driven-blue.svg)
-![Microservices](https://img.shields.io/badge/Microservices-Spring_Boot_3-green.svg)
-![Frontend](https://img.shields.io/badge/Frontend-Flutter_Web-blue.svg)
-![Messaging](https://img.shields.io/badge/Streaming-Apache_Kafka-red.svg)
-![Security](https://img.shields.io/badge/Security-Keycloak_OAuth2-orange.svg)
-
-Un sistema empresarial moderno y altamente escalable para el seguimiento y orquestación de flotas logísticas en tiempo real. Construido con arquitectura de microservicios orientada a eventos, diseñado para procesar miles de coordenadas GPS por segundo y visualizarlas en un centro de comando interactivo.
+> Un sistema empresarial moderno y altamente escalable para el seguimiento y orquestación de flotas logísticas en tiempo real. Construido con arquitectura de microservicios orientada a eventos, diseñado para procesar miles de coordenadas GPS por segundo y visualizarlas en un centro de comando interactivo.
+>
+> ![Java](https://img.shields.io/badge/JAVA-17-ED8B00?style=for-the-badge&logo=java&logoColor=white) ![Spring Boot](https://img.shields.io/badge/SPRING_BOOT-3-6DB33F?style=for-the-badge&logo=spring-boot&logoColor=white) ![Flutter](https://img.shields.io/badge/FLUTTER-02569B?style=for-the-badge&logo=flutter&logoColor=white) ![Kafka](https://img.shields.io/badge/KAFKA-231F20?style=for-the-badge&logo=apachekafka&logoColor=white) ![Keycloak](https://img.shields.io/badge/KEYCLOAK-OAuth2-orange?style=for-the-badge&logo=keycloak&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/POSTGRESQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
 
 ---
 
@@ -104,5 +100,11 @@ powershell -ExecutionPolicy Bypass -File .\simulate_traffic.ps1
 
 ## 👨‍💻 Autor
 
-Diseñado e implementado con arquitectura empresarial para escalar sin límites. 
-**¡Listo para revolucionar la logística!**
+**Brayan Jair Chavez Oscor**
+*Ingeniería de Software / Arquitectura Backend*
+
+[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Brayan1262)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/brayan-chavez-218088334/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=web&logoColor=white)](https://brayan1262.github.io/portafolio-brayan/)
+
+> *Diseñado e implementado con arquitectura empresarial para escalar sin límites. ¡Listo para revolucionar la logística!*
